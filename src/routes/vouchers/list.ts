@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 
-import { amountKey } from '../../lib/amounts.js';
+import { amountKey, decimalString } from '../../lib/amounts.js';
 import {
   decodeCursor,
   decodeSortCursor,
@@ -29,7 +29,7 @@ import { dueQuery, listQuery, VOUCHER_FIELDS } from './schema.js';
  */
 function voucherCursor(last: VoucherRow, sort: VoucherSort, order: 'asc' | 'desc'): string {
   if (sort === 'createdAt' && order === 'desc') return encodeCursor(last.createdAt, last.id);
-  const value = sort === 'amount' ? amountKey(last.amount) : last[sort];
+  const value = sort === 'amount' ? amountKey(decimalString(last.amount)) : last[sort];
   return encodeSortCursor(value, last.id, sort, order);
 }
 
